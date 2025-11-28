@@ -1,1 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Club Registration</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f7ff;
+        padding: 20px;
+    }
+
+    h1, h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    .container {
+        max-width: 500px;
+        margin: auto;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin: 10px 0 5px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #4f7cff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #3d63db;
+    }
+
+    .student-list {
+        max-width: 600px;
+        margin: 25px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .student-item {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+</head>
+<body>
+
+<h1>College Club Registration</h1>
+
+<div class="container">
+    <label>Name:</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Department:</label>
+    <input type="text" id="dept" placeholder="Enter your department">
+
+    <label>Email:</label>
+    <input type="email" id="email" placeholder="Enter your email">
+
+    <label>Select Club:</label>
+    <select id="club">
+        <option value="">-- Choose a Club --</option>
+        <option value="Music Club">Music Club</option>
+        <option value="Dance Club">Dance Club</option>
+        <option value="Coding Club">Coding Club</option>
+        <option value="Sports Club">Sports Club</option>
+    </select>
+
+    <button onclick="registerStudent()">Register</button>
+</div>
+
+<div class="student-list">
+    <h2>Registered Students</h2>
+    <div id="output"></div>
+</div>
+
+<script>
+    function registerStudent() {
+        let name = document.getElementById("name").value;
+        let dept = document.getElementById("dept").value;
+        let email = document.getElementById("email").value;
+        let club = document.getElementById("club").value;
+
+        // Email validation (basic)
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+        if (name === "" || dept === "" || email === "" || club === "") {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        if (!email.match(emailPattern)) {
+            alert("Enter a valid email!");
+            return;
+        }
+
+        // Add student to list
+        let output = document.getElementById("output");
+        output.innerHTML += `
+            <div class="student-item">
+                <strong>Name:</strong> ${name} <br>
+                <strong>Dept:</strong> ${dept} <br>
+                <strong>Email:</strong> ${email} <br>
+                <strong>Club:</strong> ${club}
+            </div>
+        `;
+
+        // Clear fields
+        document.getElementById("name").value = "";
+        document.getElementById("dept").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("club").value = "";
+    }
+</script>
+
+</body>
+</html>
 
